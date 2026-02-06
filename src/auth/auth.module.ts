@@ -7,9 +7,13 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 import { LocalStrategy } from './strategies/local.strategy';
 import { PassportModule } from '@nestjs/passport';
 import { ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { User } from 'src/user/entities/user.entity';
+import { RefreshToken } from './entities/refrest-token.entities';
 
 @Module({
   imports: [
+    TypeOrmModule.forFeature([User, RefreshToken]),
     PassportModule,
     UserModule,
     JwtModule.registerAsync({

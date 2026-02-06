@@ -14,6 +14,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
 import { UserThrottlerGuard } from './common/user-throttler.guard';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
+import { RefreshToken } from './auth/entities/refrest-token.entities';
 
 @Module({
   imports: [
@@ -33,7 +34,7 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
       port: 5432,
       password: 'postgres',
       username: 'postgres',
-      entities: [User, Project, Task],
+      entities: [User, Project, Task, RefreshToken],
       database: 'postgres',
       synchronize: true,
       logging: true,
